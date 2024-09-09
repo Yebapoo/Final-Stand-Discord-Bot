@@ -151,7 +151,7 @@ class react_role_cog(commands.Cog):
                 return
             message_id = payload.message_id
             print(sqlfunc.rolemsgBIG)
-            if message_id in sqlfunc.rolemsgBIG[*,0]:
+            if message_id in sqlfunc.rolemsgBIG[any,0]:
                 print("found")
                 role_map = self.reaction_role_map[message_id]
                 if emoji.demojize(payload.emoji.name) in role_map:

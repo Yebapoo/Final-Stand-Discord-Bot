@@ -152,7 +152,7 @@ class react_role_cog(commands.Cog):
     
         memberObj = guildObj.get_member(payload.user_id)
         #type Member
-        role_changes = self._bot.get_channel(1249820364616241285)
+        role_changes = self._bot.get_channel(1282889389243891775)
         if memberObj is not None:
     
             #check if bot

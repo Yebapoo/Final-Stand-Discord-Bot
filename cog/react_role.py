@@ -181,7 +181,7 @@ class react_role_cog(commands.Cog):
                                     await memberObj.remove_roles(role)
         
                                     await role_changes.send(
-                                    f"{memberObj.mention}, the: {role_name} role has been removed from you."
+                                        f"{memberObj.mention}, the: {role_name} role has been removed from you."
                                 )
 
 async def setup(bot: FSBot) -> None:

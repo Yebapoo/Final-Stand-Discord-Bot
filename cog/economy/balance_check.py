@@ -41,6 +41,9 @@ class balance_check_cog(commands.Cog):
       name="balance_check",
       description= "Check your current coin balance",
     )
+    @app_commands.describe(
+      member="Person you want to check the balance of."
+    )
     async def balance_check(self,interaction: discord.Interaction,member:discord.Member=None):      
       con = sqlite3.connect("database/coin_database.db")
       cur = con.cursor()

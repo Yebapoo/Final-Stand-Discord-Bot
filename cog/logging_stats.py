@@ -67,7 +67,7 @@ class logging_stats_cog(commands.Cog):
       kill_death_ratio: str=None,
       kill_death_assist_ratio: str=None,
       headshot_ratio:str=None,
-      main_agent: Literal["Astra","Breach","Brimstone","Chamber","Clove","Cypher","Deadlock","Fade","Gekko","Harbor","Iso","Jett","KAY/O","Killjoy","Neon","Omen","Phoenix","Raze","Reyna","Sage","Skye","Sova","Viper","Yoru"]=None): 
+      main_agent: Literal["Astra","Breach","Brimstone","Chamber","Clove","Cypher","Deadlock","Fade","Gekko","Harbor","Iso","Jett","KAY/O","Killjoy","Neon","Omen","Phoenix","Raze","Reyna","Sage","Skye","Sova","Viper","Vyse","Yoru"]=None): 
       con = sqlite3.connect("database/players_database.db")
       cur = con.cursor()
      # cur.execute("SELECT ")

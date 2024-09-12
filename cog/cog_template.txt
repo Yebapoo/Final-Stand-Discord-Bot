@@ -11,10 +11,10 @@ class [command_name]_cog(commands.Cog):
     )
     
     @app_commands.describe(
-        [inputs]=[inputs_description],
+        [inputs]="[inputs_description]",
     )
     
-    async def [dice_roll](
+    async def [command_name](
         self,
         interaction:discord.Interaction,
         [inputs]: [inputs_rule],

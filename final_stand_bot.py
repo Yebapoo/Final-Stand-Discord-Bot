@@ -20,5 +20,5 @@ class FSBot(commands.Bot):
     await self.load_extension("cog.dice_roll")
     await self.load_extension("cog.economy.blackjack")
     await self.load_extension("cog.economy.balance_check")
-    await self.load_extension("cog.coin_flip")
+    await self.load_extension("cog.economy.coin_flip")
     await self.load_extension("cog.logging_stats")

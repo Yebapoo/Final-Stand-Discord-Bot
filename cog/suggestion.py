@@ -13,15 +13,15 @@ class suggestion_cog(commands.Cog):
     )
     
     @app_commands.describe(
-        [inputs]="[inputs_description]",
+        suggestion="What to suggest",
     )
     
     async def suggestion(
         self,
         interaction:discord.Interaction,
-        [inputs]: [inputs_rule],
+        suggestion: str,
     ):
-        [function_script]
+        suggestion=getChannel
     
 async def setup(bot: FSBot) -> None:
     await bot.add_cog(suggestion_cog(bot))

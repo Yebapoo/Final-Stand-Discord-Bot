@@ -28,11 +28,11 @@ class val_stat_check_cog(commands.Cog):
 
       cur.execute("SELECT * FROM valorant")
       result = cur.fetchall()
-      print("_______player_stats______")
-      for i in result:
-        print("|   ",i)
-      print("_________________________")
-      print("")
+      #print("_______player_stats______")
+      #for i in result:
+        #print("|   ",i)
+      #print("_________________________")
+      #print("")
       self=False
       if (member is None or member.id==interaction.user.id):
         usersID=interaction.user.id
@@ -93,7 +93,7 @@ class val_stat_check_cog(commands.Cog):
           cur_rank_size+=cur_rank.count(onesizechar[3])
           cur_rank_size+=cur_rank.count(onesizechar[4])
           #cur_rank_size=2(len(cur_rank)-2-cur_rank.count(" "))+cur_rank.count(" ")
-          print(cur_rank_size)
+          #print(cur_rank_size)
           msg+=cur_rank
           msg+=f"|   Peak Rank: {statlist[1][1]}"
           acs=f"\nACS: {statlist[2][1]}"
@@ -109,7 +109,7 @@ class val_stat_check_cog(commands.Cog):
           acs_size+=acs.count(onesizechar[2])
           acs_size+=acs.count(onesizechar[4])
           acs_size+=acs.count(onesizechar[3])-5
-          print(cur_rank_size-acs_size)
+          #print(cur_rank_size-acs_size)
           for i in range(cur_rank_size-acs_size):
             acs+=" "
           msg+=acs
@@ -127,7 +127,7 @@ class val_stat_check_cog(commands.Cog):
           kd_size+=kd.count(onesizechar[2])
           kd_size+=kd.count(onesizechar[4])
           kd_size+=kd.count(onesizechar[3])-6
-          print(cur_rank_size-kd_size)
+          #print(cur_rank_size-kd_size)
           for i in range(cur_rank_size-kd_size):
             kd+=" "
           msg+=kd
@@ -147,7 +147,7 @@ class val_stat_check_cog(commands.Cog):
           hs_size+=hs.count(onesizechar[2])
           hs_size+=hs.count(onesizechar[4])
           hs_size+=hs.count(onesizechar[3])-4
-          print(cur_rank_size-hs_size)
+          #print(cur_rank_size-hs_size)
           for i in range(cur_rank_size-hs_size):
             hs+=" "
           msg+=hs

@@ -24,3 +24,5 @@ class FSBot(commands.Bot):
     await self.load_extension("cog.logging_stats")
     await self.load_extension("cog.stat_check")
     await self.load_extension("cog.request_stat_log")
+    await self.load_extension("cog.match_make")
+    await self.load_extension("cog.verify")

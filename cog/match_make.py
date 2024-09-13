@@ -1,4 +1,5 @@
 from final_stand_bot import FSBot
+import discord
 from discord.ext import commands
 from discord import app_commands
 from typing import Literal
@@ -7,7 +8,7 @@ import random
 
 class match_make_cog(commands.Cog):
     def __init__(self, bot: FSBot):
-        self._bot = bot
+      self._bot = bot
 
     @app_commands.command(
       name="match_make",
@@ -15,6 +16,7 @@ class match_make_cog(commands.Cog):
     )
     
     @app_commands.describe(
+        matching_type="How matchmaking should be done",
         p1="Player to add to matchmaking",
         p2="Player to add to matchmaking",
         p3="Player to add to matchmaking",
@@ -25,43 +27,49 @@ class match_make_cog(commands.Cog):
         p8="Player to add to matchmaking",
         p9="Player to add to matchmaking",
         p10="Player to add to matchmaking",
-        matching_type="How matchmaking should be done"
+        
       )
     
     async def match_make(
         self,
         interaction:discord.Interaction,
-        p1:discord.member,
-        p2:discord.member,
-        p3:discord.member=None,
-        p4:discord.member=None,
-        p5:discord.member=None,
-        p6:discord.member=None,
-        p7:discord.member=None,
-        p8:discord.member=None,
-        p9:discord.member=None,
-        p10:discord.member=None,
-        matching_type:Literal["Random","Skill"]
+        matching_type:Literal["Random","Skill"],
+        p1:discord.Member,
+        p2:discord.Member,
+        p3:discord.Member=None,
+        p4:discord.Member=None,
+        p5:discord.Member=None,
+        p6:discord.Member=None,
+        p7:discord.Member=None,
+        p8:discord.Member=None,
+        p9:discord.Member=None,
+        p10:discord.Member=None,
+        
     ):
       player=[p1,p2,p3,p4,p5,p6,p7,p8,p9,p10]
+      allplayers=[]
       teams=[[],[]]
       for i in range(len(player)):
-        if(player[i]==None):
-          player.pop(i)
+        if(player[i]!=None):
+          allplayers.append(player[i])
+          #print(allplayers)
       if(matching_type=="Random"):
         addteam=1
-        for i in range(len(player)):
+        for i in range(len(allplayers)):
           addteam*=-1
           if(addteam==-1):
             index=0
           else:
             index=addteam
-          playerselect=random.randint(0,len(players))
-          teams[i].append(player(playerselect))
-          player.pop(playerselect)
+          playerselect=random.randint(0,len(allplayers)-1)
+          teams[index].append(allplayers[playerselect])
+          allplayers.pop(playerselect)
           msg=""
           for i in range(len(teams)):
-            msg+="Team "+i+1+":"
+            msg+="Team "
+            if(i+1==1):
+              msg+=" "
+            msg+=str(i+1)+":"
             for a in range(len(teams[i])):
               msg+=teams[i][a].mention+", "
             msg+="\n"

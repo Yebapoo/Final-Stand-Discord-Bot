@@ -32,6 +32,32 @@ class request_log_cog(commands.Cog):
         await interaction.response.send_message(
                 "Your request has succesfully been submitted!", ephemeral=True)
         await request_channels.send(f"{interaction.user.mention}, has submitted a stat log request!\nUsername: {username}\nGame: {game}\nLog Type: {log_type}\nAutomated Link: https://tracker.gg/{game.lower()}/profile/riot/{usernamesplit[0][0].upper()}{usernamesplit[0][1:len(usernamesplit[0])]}%23{usernamesplit[1]}/overview")
-    
+
+class response_log_cog(commands.Cog):
+    def __init__(self,bot:FSBot):
+        self._bot=bot
+    @app_commands.command(
+        name="log_response",
+        description="Send an update to the member about their stats"
+    )
+    @app_commands.describe(
+        member="The member to notify",
+        access="If they have their tracker.gg set up",
+        comments="Comments to add"
+    )
+    async def log_response(
+        self,
+        interaction:discord.Interaction,
+        member:discord.Member,
+        access:bool,
+        comments:str=None
+    ):
+        await interaction.response.send_message("Member has been notified")
+        await member.send("Your logging stat request has been approved")
+
+
+
+
 async def setup(bot: FSBot) -> None:
     await bot.add_cog(request_log_cog(bot)) 
+    await bot.add_cog(response_log_cog(bot))

@@ -1,9 +1,26 @@
 import sqlite3
 import discord
+import pymysql
+def sqlconnect():
+  timeout = 10
+  connection = pymysql.connect(
+  charset="utf8mb4",
+  connect_timeout=timeout,
+  cursorclass=pymysql.cursors.DictCursor,
+  db="defaultdb",
+  host="fsdb-final-stand.g.aivencloud.com",
+  password="AVNS_KpHg0VfVOgHnMZYkxxZ",
+  read_timeout=timeout,
+  port=23347,
+  user="avnadmin",
+  write_timeout=timeout,
+  )
+
+  return(connection)
 
 rolemsgBIG=[]
 def update_balance(new_balance, player_id):
-  con = sqlite3.connect("database/coin_database.db")
+  con = sqlconnect()
   cur = con.cursor()
   cur.execute(f"UPDATE player_coins SET coins = {new_balance} WHERE player_id = {player_id}")
   con.commit()
@@ -11,7 +28,7 @@ def update_balance(new_balance, player_id):
 
 def check_if_exists(player_id):
   # Connect to the database
-  conn = sqlite3.connect("database/coin_database.db")
+  conn = sqlconnect()
   cursor = conn.cursor()
 
   # Prepare the SQL query
@@ -38,7 +55,7 @@ def check_if_exists(player_id):
     return True
 
 def valid_bet(player_id,bet,channel):
-  con = sqlite3.connect("database/coin_database.db")
+  con = sqlconnect()
   cur = con.cursor()
   cur.execute(f"SELECT coins FROM player_coins WHERE player_id = {player_id}")
   result = cur.fetchone()[0]
@@ -52,7 +69,7 @@ def valid_bet(player_id,bet,channel):
 
 def check_if_exists_player_stats(player_id,table:str):
   # Connect to the database
-  conn = sqlite3.connect("database/players_database.db")
+  conn = sqlconnect()
   cursor = conn.cursor()
 
   # Prepare the SQL query
@@ -82,7 +99,7 @@ def update_data(req,collum,data,table):
   if(data==None):
     print("Skip")
     return
-  con=sqlite3.connect("database/players_database.db")
+  con=sqlconnect()
   cur=con.cursor()
   query=f"UPDATE '{table}' SET '{collum}'='{data}' WHERE discord_id='{req}'"
   print(query)
@@ -93,7 +110,7 @@ def update_data(req,collum,data,table):
 
 def check_if_exists_role_msg(message_id):
   # Connect to the database
-  conn = sqlite3.connect("database/role_react_database.db")
+  conn = sqlconnect()
   cursor = conn.cursor()
 
   # Prepare the SQL query
@@ -119,7 +136,7 @@ def check_if_exists_role_msg(message_id):
   else:
     return True
 def load_role_reacts():
-  conn = sqlite3.connect('database/role_react_database.db')
+  conn = sqlconnect()
   cursor=conn.cursor()
   cursor.execute("SELECT * FROM react_role")
   result = cursor.fetchall()

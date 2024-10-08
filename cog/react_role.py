@@ -3,7 +3,6 @@ import emoji, discord
 from discord import app_commands
 from discord.ext import commands
 from final_stand_bot import FSBot
-import sqlite3
 from sqlfunc import load_role_reacts 
 import sqlfunc
 
@@ -90,13 +89,10 @@ class react_role_cog(commands.Cog):
             role3id=None
         print(reaction1)
         print(self.reaction_role_map)
-        con=sqlite3.connect("database/role_react_database.db")
+        con=sqlfunc.sqlconnect()
         cur=con.cursor()
-        cur.execute("CREATE TABLE IF NOT EXISTS react_role (message TEXT, reaction1 TEXT, roleid1 TEXT, role1 TEXT, reaction2 TEXT, roleid2 TEXT, role2 TEXT,  roleid3 TEXT, reaction3 TEXT, role3 TEXT)")
         cur.execute(f"INSERT INTO react_role VALUES('{reactwrole.id}','{reaction1}','{role1.id}','{role1}','{reaction2}','{role2id}','{role2}','{reaction3}','{role3id}','{role3}')")
-        
-        
-        con.commit()    
+        con.commit()
         con.close()
         load_role_reacts()
     #runs when a reaction is added
@@ -110,33 +106,33 @@ class react_role_cog(commands.Cog):
         if payload.member.bot:
             return
         message_id = payload.message_id
+        print(message_id)
         guildObj=self._bot.get_guild(payload.guild_id)
             
             
             #check if valid emoji
         for i in range(len(sqlfunc.rolemsgBIG)):
-            if f"{message_id}" in sqlfunc.rolemsgBIG[i]:
+            if f"{message_id}" == sqlfunc.rolemsgBIG[i]["message"]:
                 # print("found")
-                if emoji.demojize(payload.emoji.name) in sqlfunc.rolemsgBIG[i]:
-                    #print("emoji name")
-                    for index in range(1,len(sqlfunc.rolemsgBIG[i]),3):
-                        #   print("in loop")
-                        #print(emoji.demojize(payload.emoji.name))
-                        # print(sqlfunc.rolemsgBIG[i][index])
-                        if  emoji.demojize(payload.emoji.name) == sqlfunc.rolemsgBIG[i][index]:
-                            # print("found reaction")
-                            role_id=int(sqlfunc.rolemsgBIG[i][index+1])
-                            role=guildObj.get_role(role_id)
-                            role_name=sqlfunc.rolemsgBIG[i][index+2]
+                for reactioni in range(1,4):
+                    label="reaction"+str(reactioni)
+                    if emoji.demojize(payload.emoji.name) == sqlfunc.rolemsgBIG[i][label]:
+                        #print("emoji name")
+                            #   print("in loop")
+                            #print(emoji.demojize(payload.emoji.name))
+                            # print(sqlfunc.rolemsgBIG[i][index])
+                        role_id=int(sqlfunc.rolemsgBIG[i]["roleid"+str(reactioni)])
+                        role=guildObj.get_role(role_id)
+                        role_name=sqlfunc.rolemsgBIG[i]["role"+str(reactioni)]
     
-                    member = payload.member
-    
-                    if member is not None:
-                        #assign role
-                        await member.add_roles(role)
-                        await role_changes.send(
-                            f"{member.mention}, the {role_name} role has been assigned to you."
-                        )
+                        member = payload.member
+            
+                        if member is not None:
+                            #assign role
+                            await member.add_roles(role)
+                            await role_changes.send(
+                                    f"{member.mention}, the {role_name} role has been assigned to you."
+                            )
     
     
     #runs when a reaction is remove
@@ -159,29 +155,28 @@ class react_role_cog(commands.Cog):
             if memberObj.bot:
                 return
             message_id = payload.message_id
+            #print(sqlfunc.rolemsgBIG[0])
             #print(sqlfunc.rolemsgBIG[1][0])
             for i in range(len(sqlfunc.rolemsgBIG)):
-                if f"{message_id}" in sqlfunc.rolemsgBIG[i]:
-                   # print("found")
-                    if emoji.demojize(payload.emoji.name) in sqlfunc.rolemsgBIG[i]:
-                        #print("emoji name")
-                        for index in range(1,len(sqlfunc.rolemsgBIG[i]),3):
-                         #   print("in loop")
-                            #print(emoji.demojize(payload.emoji.name))
-                           # print(sqlfunc.rolemsgBIG[i][index])
-                            if  emoji.demojize(payload.emoji.name) == sqlfunc.rolemsgBIG[i][index]:
-                               # print("found reaction")
-                                role_id=int(sqlfunc.rolemsgBIG[i][index+1])
-                                role=guildObj.get_role(role_id)
-                                role_name=sqlfunc.rolemsgBIG[i][index+2]
-                                if memberObj is not None:
-                              #      print("member not none")
-                                #remove the role
-                                  #  print(role_id)
-                                    await memberObj.remove_roles(role)
-        
-                                    await role_changes.send(
-                                        f"{memberObj.mention}, the: {role_name} role has been removed from you."
+                #print(sqlfunc.rolemsgBIG[i])
+                if f"{message_id}" == sqlfunc.rolemsgBIG[i]["message"]:
+                    print("found")
+                    for reactioni in range(1,4):
+                        label="reaction"+str(reactioni)
+                        if emoji.demojize(payload.emoji.name) == sqlfunc.rolemsgBIG[i][label]:
+                            #print("emoji name")
+                                # print("found reaction")
+                                    role_id=int(sqlfunc.rolemsgBIG[i]["roleid"+str(reactioni)])
+                                    role=guildObj.get_role(role_id)
+                                    role_name=sqlfunc.rolemsgBIG[i]["role"+str(reactioni)]
+                                    if memberObj is not None:
+                                #      print("member not none")
+                                    #remove the role
+                                    #  print(role_id)
+                                        await memberObj.remove_roles(role)
+            
+                                        await role_changes.send(
+                                            f"{memberObj.mention}, the: {role_name} role has been removed from you."
                                 )
 
 async def setup(bot: FSBot) -> None:

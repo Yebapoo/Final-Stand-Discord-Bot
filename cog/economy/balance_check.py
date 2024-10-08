@@ -4,11 +4,11 @@ import discord
 from discord import app_commands
 import random
 from final_stand_bot import FSBot
-import sqlite3
+import sqlfunc
 from sqlfunc import check_if_exists
 
 
-con = sqlite3.connect("database/coin_database.db")
+con = sqlfunc.sqlconnect()
 cur = con.cursor()
 #cur.execute("DELETE FROM player_coins WHERE coins = 10")
 cur.execute("SELECT * FROM player_coins")
@@ -19,7 +19,7 @@ for i in result:
 print("_________________________")
 print("")
 # cur.execute("DROP TABLE player_coins")
-# cur.execute("CREATE TABLE IF NOT EXISTS player_coins (player_id TEXT, coins INT)")
+
 # # cur.execute("INSERT INTO player_coins VALUES ('1231231212312', 10)")
 # cur.execute("SELECT * FROM player_coins WHERE player_id = '695376596508606536'")
 # result = cur.fetchall()
@@ -45,7 +45,7 @@ class balance_check_cog(commands.Cog):
       member="Person you want to check the balance of."
     )
     async def balance_check(self,interaction: discord.Interaction,member:discord.Member=None):      
-      con = sqlite3.connect("database/coin_database.db")
+      con = sqlfunc.sqlconnect()
       cur = con.cursor()
 
       cur.execute("SELECT * FROM player_coins")
@@ -88,7 +88,9 @@ class balance_check_cog(commands.Cog):
       sql_query+=str(usersID) 
       cur.execute(sql_query)
       result = cur.fetchone()
-      player_balance =result[0]
+      print(result)
+      print(result["coins"])
+      player_balance =result["coins"]
 
       #print(player_balance)
       print(player_balance)

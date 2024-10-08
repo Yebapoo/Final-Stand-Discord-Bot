@@ -4,6 +4,7 @@ from discord.ext import commands
 from discord import app_commands
 from typing import Literal
 import random
+import sqlfunc
 
 
 class match_make_cog(commands.Cog):
@@ -33,7 +34,7 @@ class match_make_cog(commands.Cog):
     async def match_make(
         self,
         interaction:discord.Interaction,
-        matching_type:Literal["Random","Skill"],
+        matching_type:Literal["Random","Balance"],
         p1:discord.Member,
         p2:discord.Member,
         p3:discord.Member=None,
@@ -53,6 +54,8 @@ class match_make_cog(commands.Cog):
         if(player[i]!=None):
           allplayers.append(player[i])
           #print(allplayers)
+
+      #Random
       if(matching_type=="Random"):
         addteam=1
         for i in range(len(allplayers)):
@@ -73,7 +76,16 @@ class match_make_cog(commands.Cog):
             for a in range(len(teams[i])):
               msg+=teams[i][a].mention+", "
             msg+="\n"
+      
+      #Balanced V1
+      elif(matching_type=="Balance"):
+        con=sqlfunc.sqlconnect()
+        cur=con.cursor()
+        for i in range(len(allplayers)):
+          sql_query="SELECT current_rank FROM valorant WHERE discord_id= "+str(player[i])
+          cur.execute(sql_query)
           
+
           
       await interaction.response.send_message(msg)
       

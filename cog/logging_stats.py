@@ -2,13 +2,12 @@ from typing import Literal
 from discord.ext import commands
 import discord
 from discord import app_commands
-import random
 from final_stand_bot import FSBot
-import sqlite3
+import sqlfunc
 from sqlfunc import check_if_exists_player_stats, update_data
 
 
-con = sqlite3.connect("database/players_database.db")
+con = sqlfunc.sqlconnect()
 cur = con.cursor()
 #cur.execute("DELETE FROM player_coins WHERE coins = 10")
 cur.execute("SELECT * FROM valorant")
@@ -68,7 +67,7 @@ class logging_stats_cog(commands.Cog):
       kill_death_assist_ratio: str=None,
       headshot_ratio:str=None,
       main_agent: Literal["Astra","Breach","Brimstone","Chamber","Clove","Cypher","Deadlock","Fade","Gekko","Harbor","Iso","Jett","KAY/O","Killjoy","Neon","Omen","Phoenix","Raze","Reyna","Sage","Skye","Sova","Viper","Vyse","Yoru"]=None): 
-      con = sqlite3.connect("database/players_database.db")
+      con =sqlfunc.sqlconnect()
       cur = con.cursor()
      # cur.execute("SELECT ")
       cur.execute("SELECT * FROM valorant")

@@ -3,7 +3,6 @@ import discord
 from discord import app_commands
 import random
 from final_stand_bot import FSBot
-import sqlite3
 import sqlfunc
 import economyfunc
 

@@ -2,7 +2,6 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 from final_stand_bot import FSBot
-import sqlite3
 import sqlfunc
 from typing import Literal
 
@@ -23,8 +22,9 @@ class val_stat_check_cog(commands.Cog):
         interaction: discord.Interaction,
         member:discord.Member=None,
         stat:Literal["current_rank","peak_rank","average_combat_score","average_damage_round","kill_death","kill_death_assist","headshot","main_agent"]="*",):      
-      con = sqlite3.connect("database/players_database.db")
+      con = sqlfunc.sqlconnect()
       cur = con.cursor()
+      cur.execute("CREATE TABLE IF NOT EXISTS valorant (discord_id varchar(225) PRIMARY KEY, username varchar(225), tag varchar(225), current_rank varchar(225), peak_rank varchar(225), average_combat_score varchar(225), average_damage_round varchar(225),  kill_death varchar(225), kill_death_assist varchar(225), headshot varchar(225), main_agent varchar(255))")
 
       cur.execute("SELECT * FROM valorant")
       result = cur.fetchall()

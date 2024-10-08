@@ -59,7 +59,7 @@ class logging_stats_cog(commands.Cog):
       members: discord.Member,
       username: str=None,
       tag: str=None,
-      current_rank:Literal["Iron 1","Iron 2","Iron 3","Bronze 1","Bronze 2","Bronze 3","Silver 1","Silver 2","Silver 3","Gold 1","Gold 2","Gold 3","Platinum 1","Platinum 2","Platinum 3","Diamond 1","Diamond 2","Diamond 3","Ascendant 1","Ascendant 2","Ascendant 3","Immortal 1","Immortal 2","Immortal 3","Radiant"]=None,
+      current_rank:Literal["Iron 1","Iron 2","Iron 3","Bronze 1","Bronze 2","Bronze 3","Silver 1","Silver 2","Silver 3","Gold 1","Gold 2","Gold 3","Platinum 1","Platinum 2","Platinum 3","Diamond 1","Diamond 2","Diamond 3","Ascendant 1","Ascendant 2","Ascendant 3","Immortal 1","Immortal 2","Immortal 3","Radiant"]="Unranked",
       peak_rank:Literal["Iron 1","Iron 2,","Iron 3","Bronze 1","Bronze 2","Bronze 3","Silver 1","Silver 2","Silver 3","Gold 1","Gold 2","Gold 3","Platinum 1","Platinum 2","Platinum 3","Diamond 1","Diamond 2","Diamond 3","Ascendant 1","Ascendant 2","Ascendant 3","Immortal 1","Immortal 2","Immortal 3","Radiant"]=None,
       average_combat_score: str=None,
       average_damage_round: str=None,
@@ -97,7 +97,7 @@ class logging_stats_cog(commands.Cog):
          update_data(members,"main_agent",main_agent,"valorant")
 
       else:
-        sqlcmd="INSERT INTO valorant VALUES ("+members+","+username+","+tag+","+current_rank+","+peak_rank+","+average_combat_score+","+average_damage_round+","+kill_death_ratio+","+kill_death_assist_ratio+","+headshot_ratio+","+main_agent+")"
+        sqlcmd=f"INSERT INTO valorant VALUES ({members},'{username}','{tag}','{current_rank}','{peak_rank}','{average_combat_score}','{average_damage_round}','{kill_death_ratio}','{kill_death_assist_ratio}','{headshot_ratio}','{main_agent}')"
         print(sqlcmd)
         cur.execute(sqlcmd)  
         con.commit()

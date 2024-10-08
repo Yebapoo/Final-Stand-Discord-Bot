@@ -73,7 +73,7 @@ def check_if_exists_player_stats(player_id,table:str):
   cursor = conn.cursor()
 
   # Prepare the SQL query
-  query = f"SELECT * FROM '{table}' WHERE discord_id = '{player_id}'"
+  query = f"SELECT * FROM {table} WHERE discord_id = '{player_id}'"
   # print("Query: ",query)
   # print("query: ","SELECT * FROM player_coins WHERE player_id = '695376596508606536'")
 
@@ -101,7 +101,7 @@ def update_data(req,collum,data,table):
     return
   con=sqlconnect()
   cur=con.cursor()
-  query=f"UPDATE '{table}' SET '{collum}'='{data}' WHERE discord_id='{req}'"
+  query=f"UPDATE {table} SET {collum}='{data}' WHERE discord_id='{req}'"
   print(query)
   cur.execute(query)
   print(query+" ran")

@@ -47,15 +47,15 @@ class val_stat_check_cog(commands.Cog):
         username_query="SELECT username FROM valorant WHERE discord_id= "+str(usersID)
         tag_query="SELECT tag FROM valorant WHERE discord_id= "+str(usersID)
         cur.execute(username_query)
-        username_result=cur.fetchone()[0]
+        username_result=cur.fetchall()[0]["username"]
         cur.execute(tag_query)
-        tag_result=cur.fetchone()[0]
+        tag_result=cur.fetchall()[0]["tag"]
         game_name=username_result+"#"+tag_result
         if(stat!="*"):
           sql_query="SELECT "+stat+" FROM valorant WHERE discord_id= "+str(usersID)
           cur.execute(sql_query)
-          result=cur.fetchone()
-          desired_stat=result[0]
+          result=cur.fetchall()
+          desired_stat=result[0][stat]
           undertospacelist=stat.split(r'_')
           statmsg=""
           for i in range(len(undertospacelist)):
@@ -69,13 +69,20 @@ class val_stat_check_cog(commands.Cog):
           if("headshot" in statmsg):
             statmsg+=" percent"
             desired_stat+="%"
-          await interaction.response.send_message(f"{game_name}, has a{extra}{statmsg} of {desired_stat}")
+          if(stat=="current_rank"):
+            await interaction.response.send_message(f"{game_name}, is currently {desired_stat}")
+          elif(stat=="peak_rank"):
+            await interaction.response.send_message(f"{game_name}, has peaked {desired_stat}")
+          elif stat=="main_agent":
+            await interaction.response.send_message(f"{game_name}'s, main agent is {desired_stat}")
+          else:
+            await interaction.response.send_message(f"{game_name}, has a{extra}{statmsg} of {desired_stat}")
         else:
           statlist=[["current_rank",""],["peak_rank",""],["average_combat_score",""],["average_damage_round",""],["kill_death",""],["kill_death_assist",""],["headshot",""],["main_agent",""]]
           for i in range(len(statlist)):
             sql_query="SELECT "+statlist[i][0]+" FROM valorant WHERE discord_id="+str(usersID)
             cur.execute(sql_query)
-            statlist[i][1]=cur.fetchone()[0]
+            statlist[i][1]=cur.fetchall()[0][statlist[i][0]]
           onesizechar=[' ','.','1',':',"l"]
           msg=f"__{game_name}__"
           cur_rank=f"\nCurrent Rank: {statlist[0][1]}   "

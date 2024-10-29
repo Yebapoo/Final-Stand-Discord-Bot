@@ -1,0 +1,180 @@
+TYPE B4B4R2
+For 10 players
+T1:10 1=11
+T2:9 2=11
+T1:10 1 8 3=22
+T2:9 2 7 4=22
+If T1 actual rank>T2 they get player 5 and T2 gets player 6 and vice versa
+
+TYPE B4B4R1
+For 9 players
+T1: 9 1=10
+T2: 8 2=10
+T1: 9 1 3 7=20
+T2: 8 2 6 4=20
+If T1 actual rank>T2 they get player 5 and vice versa
+
+TYPE B4B4
+For 8 players
+T1: 1 8=9
+T2: 7 2=9
+T1: 1 8 6 3=18
+T2: 7 2 5 4=18
+
+TYPE B4R2R1
+For 7 players
+T1: 7 1=8
+T2: 6 2=8
+If T1 actual rank>T2 they get player 3 and T2 gets player 5 and vice versa
+If T1 actual rank>T2 they get player 4 and vice versa
+
+TYPE B4R2
+For 6 players
+T1: 6 1=7
+T2: 5 2=7
+If T1 actual rank>T2 they get player 3 and T2 gets player 4 and vice versa
+
+
+
+TYPE B4R1
+For 5 players
+T1: 1 5=6
+T2: 2 4=6
+If T1 actual rank>T2 they get player 3 and vice versa
+
+
+
+TYPE B4
+For 4 players
+T1: 1 4=5
+T2: 3 2=5
+
+
+
+
+TYPE B3
+For 3 players
+T1: 3=3
+T2: 1 2=3
+
+'''
+
+Statement
+
+
+
+Check if 3
+    if 3 do B3
+
+If not 3
+    do B4
+    if 5
+        do R1
+    if 6 or 7
+        do R2
+        if 7 
+            do R1
+    if 8 or 9 or 10
+        do B4
+        if 9
+            do R1
+        if 10
+            do R2
+    
+    
+
+
+B3 is biggest (1) vs all (2)
+B4 is biggest and smallest(2) vs second biggest and second smallest(2)
+R1 is middle assigned to smallest value team(1)
+R2 is above middle goes to smallest value(1), and under middle goes to biggest value(1)
+
+
+
+
+
+
+
+Old Code
+
+
+
+    #Balanced V1
+      elif(matching_type=="Balance Current Rank"):
+        rankvalue={"None":0,"Unranked":0,
+                 "Iron 1":1,"Iron 2":2,"Iron 3":3,
+                 "Bronze 1":4,"Bronze 2":5,"Bronze 3":6,
+                 "Silver 1":7,"Silver 2":8,"Silver 3":9,
+                 "Gold 1":10,"Gold 2":11,"Gold 3":12,
+                 "Platinum 1":13,"Platinum 2":14,"Platinum 3":15,
+                 "Diamond 1":16, "Diamond 2":17,"Diamond 3":18,
+                 "Ascendant 1":19,"Ascendant 2":20,"Ascendant 3":21,
+                 "Immortal 1":22,"Immortal 2":23,"Immortal 3":24,
+                 "Radiant":25}
+        con=sqlfunc.sqlconnect()
+        cur=con.cursor()
+        rankvaluelist=[]
+        playerorderrank=[]
+        playerorder=[]
+        for i in range(len(allplayers)):
+          sql_query="SELECT current_rank FROM valorant WHERE discord_id= "+str(player[i].id)
+          cur.execute(sql_query)
+          result=cur.fetchall()[0]["current_rank"]
+          print(result)
+          conversion=rankvalue[result]
+          print(conversion)
+          rankvaluelist.append(conversion)
+        print(rankvaluelist)
+        runtimes=len(rankvaluelist)
+        for runs in range(runtimes):
+          biggest=-100
+          biggestindex=-1
+          for i in range(0,len(rankvaluelist)):
+            if(rankvaluelist[i]>biggest+2):
+              biggest=rankvaluelist[i]
+              biggestindex=i
+            elif(rankvaluelist[i]>=biggest-2):
+              newbig=random.randint(0,1)
+              if newbig==1:
+                biggest=rankvaluelist[i]
+                biggestindex=i
+          playerorderrank.append(rankvaluelist[biggestindex])
+          rankvaluelist.pop(biggestindex)
+          playerorder.append(player[biggestindex])
+          player.pop(biggestindex)
+        print("Rank:"+str(playerorderrank))
+        print("Player:"+str(playerorder))
+        print(len(playerorder))
+        sidepotplayer=None
+        if len(playerorder)%2==1:
+          sidepotplayer=playerorder[math.floor(len(playerorder)/2)]
+          playerorder.pop(math.floor(len(playerorder)/2))
+        for(player) 
+          #even amount of players
+      #  picker=random.randint(0,1)
+        #if picker==1:
+         # picker=len(playerorder)-1
+        #teams[0].append(playerorder[picker])
+       # playerorder.pop(picker)
+        teams[0].append(playerorder[0])
+        teams[0].append(playerorder[len(playerorder)-1])
+        playerorder.pop(0)
+        playerorder.pop(len(playerorder)-1)
+        teams[1]=playerorder
+        
+
+
+        if sidepotplayer!=None:
+          print("S")
+        print(teams)
+        msg=""
+        for i in range(len(teams)):
+          msg+="Team "
+          if(i+1==1):
+             msg+=" "
+          msg+=str(i+1)+":"
+          for a in range(len(teams[i])):
+            msg+=teams[i][a].mention
+            if(a+1<len(teams[i])):
+              msg+=", "
+          msg+="\n"

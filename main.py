@@ -57,7 +57,7 @@ cur.execute("CREATE TABLE IF NOT EXISTS valorant (discord_id varchar(225) PRIMAR
 intents=discord.Intents.all()
 client=FSBot(intents=intents)
 try:
-  token = os.environ["DISCORD_BOT_TOKEN"]
+  token = "MTI0MzM1NjQwODYyODY0MTgwMg.G8ha9D.CvodSBl9xRhb9nsQOj1vxPDAasTA0L86gzpDg0"
   if token == "":
     raise Exception("Please add your token to the Secrets pane.")
   client.run(token)

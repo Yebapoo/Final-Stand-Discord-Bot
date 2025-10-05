@@ -3,6 +3,7 @@ import re
 import logging
 from typing import Optional, List, Dict, Any
 import pymysql
+import asyncio
 
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.NullHandler())
@@ -19,7 +20,7 @@ def sqlconnect():
     password = os.environ.get("DB_PASSWORD")
     db = os.environ.get("DB_NAME")
     port = os.environ.get("DB_PORT")
-
+    
     if not all([host, user, password, db, port]):
         raise RuntimeError(
             "Database connection settings are missing. Please set DB_HOST, DB_USER, DB_PASSWORD, DB_NAME and DB_PORT environment variables."
@@ -155,3 +156,51 @@ def load_role_reacts() -> None:
             logger.info("Loaded %d role reacts", len(rolemsgBIG))
     finally:
         con.close()
+
+
+# Compatibility wrappers for legacy code (keeps original function names)
+def check_if_exists(player_id: str) -> bool:
+    """Backward-compatible wrapper for player_exists()."""
+    return player_exists(str(player_id))
+
+
+def update_balance(new_balance: int, player_id: str) -> None:
+    """Backward-compatible wrapper for update_player_balance()."""
+    return update_player_balance(new_balance, str(player_id))
+
+
+def valid_bet(player_id, bet, channel):
+    """Backward-compatible wrapper for original valid_bet behaviour.
+
+    Returns False and (attempts to) send an ephemeral message if bet > balance.
+    Otherwise returns the player's balance (int).
+    """
+    try:
+        balance = get_player_balance(str(player_id))
+    except Exception:
+        balance = None
+
+    if balance is None:
+        balance = 0
+
+    if bet > balance:
+        # Try to send an ephemeral message. Schedule the coroutine if necessary.
+        send_coro = None
+        try:
+            send_coro = channel.response.send_message(f"You don't have enough coins to bet that much, you only have {balance} coins", ephemeral=True)
+        except Exception:
+            # fallback to a plain send if available
+            try:
+                send_coro = channel.send(f"You don't have enough coins to bet that much, you only have {balance} coins")
+            except Exception:
+                send_coro = None
+
+        if asyncio.iscoroutine(send_coro):
+            try:
+                asyncio.create_task(send_coro)
+            except Exception:
+                pass
+
+        return False
+    else:
+        return balance

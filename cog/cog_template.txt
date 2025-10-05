@@ -1,7 +1,7 @@
 from final_stand_bot import FSBot
 from discord.ext import commands
 from discord import app_commands
-
+import discord
 
 class [command_name]_cog(commands.Cog):
     def __init__(self, bot: FSBot):

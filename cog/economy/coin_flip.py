@@ -1,3 +1,5 @@
+#V1.2
+
 from typing import Literal
 from discord.ext import commands
 import discord

@@ -1,3 +1,5 @@
+#V1.1
+
 from final_stand_bot import FSBot
 from typing import Literal
 import discord

@@ -1,3 +1,6 @@
+#V1.
+#Unreleased
+
 from final_stand_bot import FSBot
 from discord.ext import commands
 from discord import app_commands

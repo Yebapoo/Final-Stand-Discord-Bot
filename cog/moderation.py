@@ -1,4 +1,4 @@
-#V1.0
+#V1.1
 
 from final_stand_bot import FSBot
 from discord.ext import commands
@@ -6,10 +6,10 @@ from discord import app_commands
 import discord
 
 
-class moderation_cog(commands.Cog):
+#-----------------------------------------------------BAN COMMAND------------------------------------------------------
+class moderation_ban_cog(commands.Cog):
     def __init__(self, bot: FSBot):
         self._bot = bot
-#-----------------------------------------------------BAN COMMAND------------------------------------------------------
 
     @app_commands.command(
       name="ban",
@@ -25,7 +25,7 @@ class moderation_cog(commands.Cog):
     async def ban(
         self,
         interaction:discord.Interaction,
-        user:discord.user,
+        user:discord.User,
         reason:str="No reason provided",
         messaage_delete_seconds: int = 0, 
     ):
@@ -79,6 +79,9 @@ class moderation_cog(commands.Cog):
 #--------------------------------------------------END OF BAN COMMAND--------------------------------------------------
 
 #----------------------------------------------------UNBAN COMMAND-----------------------------------------------------
+class moderation_unban_cog(commands.Cog):
+    def __init__(self, bot: FSBot):
+        self._bot = bot
     @app_commands.command(
       name="unban",
       description= "Unban a banned user from the server",
@@ -134,4 +137,5 @@ class moderation_cog(commands.Cog):
 
     
 async def setup(bot: FSBot) -> None:
-    await bot.add_cog(moderation_cog(bot))
+    await bot.add_cog(moderation_ban_cog(bot))
+    await bot.add_cog(moderation_unban_cog(bot))

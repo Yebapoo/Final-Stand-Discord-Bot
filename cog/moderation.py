@@ -1,4 +1,4 @@
-#V1.1
+#V1.2
 
 from final_stand_bot import FSBot
 from discord.ext import commands
@@ -128,10 +128,22 @@ class moderation_unban_cog(commands.Cog):
         embed.add_field(name="Unbanned by", value=f"{interaction.user} (ID: {interaction.user.id})", inline=False)
         embed.add_field(name="Reason", value=reason, inline=False)
         embed.set_footer(text=f"User ID: {user.id}")
+        
+        dm_embed = discord.Embed(
+            title="User Unbanned",
+            color=discord.Color.green(),
+            timestamp=interaction.created_at
+        )
+        dm_embed=discord.Embed(title="You've been Unbanned", color=discord.Color.green(),timestamp=interaction.created_at)
+        dm_embed.add_field(name="User", value=f"{user} (ID: {user.id})", inline=False)
+        dm_embed.add_field(name="Unbanned by", value=f"{interaction.user} (ID: {interaction.user.id})", inline=False)
+        dm_embed.add_field(name="Reason", value=reason, inline=False)
+        dm_embed.set_footer(text=f"User ID: {user.id}")
 
 
         await interaction.response.send_message(embed=embed)
-
+        await user.send_message(embed=dm_embed)
+        await user.send_message("https://discord.gg/ks4ss3ZeGd")
 
 #-------------------------------------------------END OF UNBAN COMMAND-------------------------------------------------
 
